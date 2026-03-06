@@ -1,0 +1,16 @@
+body{
+    background-color:black;
+    color:white;
+}
+button{
+    color:red;
+    background-color:blue;
+}
+.box{
+    margin: 20px 30px 40px 50px;
+    border: 10px solid white;
+    height: 250px;
+    width: 400px;
+    padding: 20px;
+    background: pink;
+}

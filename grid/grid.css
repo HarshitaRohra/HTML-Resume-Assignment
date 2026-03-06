@@ -1,0 +1,37 @@
+body{
+    background-color: #121212;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#parent{
+    border: 0.5px solid red;
+
+    display: grid;
+    grid-template-columns: 100px repeat(4, 1fr);
+    grid-template-rows: repeat(5,100px);
+}
+
+.child{
+    border: 1px solid rgb(250, 144, 162);
+    background-color: pink;
+    color: #000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}    
+
+.child-6{
+    grid-row-start: -2;
+    grid-row-end: -1;
+    grid-column-start: 3;
+    grid-column-end: 4;
+
+    grid-area: -2/3/span 1/span 2;
+}
+
+.child-7{
+    grid-column: 2/-1;
+}

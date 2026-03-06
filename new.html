@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LawMitra · instant legal clarity</title>
+  <!-- Tailwind + Inter font -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { font-family: 'Inter', system-ui, sans-serif; }
+    .fade-in { animation: fade 0.4s ease-out; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .module-hover { transition: all 0.15s ease; }
+    .module-hover:hover { box-shadow: 0 20px 30px -15px rgba(0,70,150,0.2); transform: scale(1.01); }
+    .tab-active { border-bottom: 3px solid #1e3a8a; font-weight: 600; color: #1e3a8a; }
+    .role-glow:focus { outline: 2px solid #4f46e5; outline-offset: 2px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- navbar with LawMitra name -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 backdrop-blur-sm bg-white/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <div class="flex items-center gap-2">
+        <i class="fas fa-scale-balanced text-2xl text-indigo-800"></i>
+        <span class="font-bold text-xl tracking-tight">Law<span class="text-indigo-700">Mitra</span></span>
+        <span class="hidden sm:inline-block ml-2 text-xs bg-slate-100 px-2 py-1 rounded-full text-slate-600">verified marketplace</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="text-sm font-medium text-slate-600 hover:text-indigo-700 hidden sm:block"><i class="far fa-user mr-1"></i>Sign in</button>
+        <button class="bg-indigo-800 hover:bg-indigo-900 text-white text-sm px-4 py-2 rounded-2xl shadow-sm transition font-medium flex items-center gap-2"><i class="fas fa-bolt"></i><span>Consult now</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- hero + dual-action buttons to reveal modules -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 md:pt-16 md:pb-12">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="fade-in">
+        <div class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold px-3 py-1 rounded-full mb-4"><i class="far fa-clock mr-1"></i> immediate · affordable · compliant</div>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-tight">Legal clarity <span class="text-indigo-700">under‑utilized</span> advocates, <span class="text-indigo-700">instantly</span></h1>
+        <p class="text-lg text-slate-600 mt-4 max-w-lg">High demand for quick guidance meets underemployed junior advocates. A compliant marketplace for real‑time consultation, not just documents.</p>
+        
+        <!-- Two big role-based CTAs that reveal modules + scroll -->
+        <div class="flex flex-wrap gap-3 mt-6">
+          <button id="userRevealBtn" onclick="revealAndScroll('user')" class="bg-indigo-800 hover:bg-indigo-900 text-white px-6 py-3 rounded-xl font-medium shadow-md flex items-center gap-2 transition"><i class="fas fa-headset"></i> I need advice · user module</button>
+          <button id="advRevealBtn" onclick="revealAndScroll('advocate')" class="bg-white border border-slate-300 hover:border-indigo-300 text-slate-700 px-6 py-3 rounded-xl font-medium flex items-center gap-2 transition"><i class="fas fa-gavel"></i> I’m an advocate · advocate module</button>
+        </div>
+        <p class="text-xs text-slate-400 mt-5 flex items-center gap-2"><i class="fas fa-shield-alt text-indigo-400"></i> Bar Council compliant · no advertisement ranking · verified badge only</p>
+      </div>
+      <!-- right preview card (static) -->
+      <div class="bg-white p-5 rounded-3xl shadow-xl border border-slate-200 hidden md:block">
+        <div class="bg-slate-100 p-4 rounded-2xl flex flex-col gap-3">
+          <div class="flex items-center justify-between"><span class="font-semibold"><i class="fas fa-circle text-green-500 text-xs mr-2"></i> 14 advocates online now</span><span class="text-sm bg-indigo-100 px-3 py-1 rounded-full">property · family · criminal</span></div>
+          <div class="bg-white p-3 rounded-xl flex gap-3 items-center border"><i class="fas fa-search text-slate-400"></i><input type="text" placeholder="e.g. landlord notice, cheque bounce..." class="w-full outline-none text-sm"></div>
+          <div class="flex justify-between text-sm"><span><i class="far fa-clock mr-1 text-indigo-600"></i> avg. response 2 min</span><span><i class="fas fa-rupee-sign mr-1 text-indigo-600"></i> ₹49–199 / min</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- market inefficiency stat strip (unchanged) -->
+  <div class="bg-white border-y border-slate-200 py-8 my-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+      <div><div class="text-3xl font-bold text-indigo-800">72%</div><div class="text-slate-500 text-sm">citizens avoid lawyers due to cost & opacity</div></div>
+      <div><div class="text-3xl font-bold text-indigo-800">60k+</div><div class="text-slate-500 text-sm">junior advocates underemployed (BCI estimate)</div></div>
+      <div><div class="text-3xl font-bold text-indigo-800">₿ 0</div><div class="text-slate-500 text-sm">platforms for real‑time consultation (until now)</div></div>
+    </div>
+  </div>
+
+  <!-- core modules : must-have (3 columns) with anchor ids for scrolling -->
+  <section id="modules-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-20">
+    <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">⚙️ core functional modules</h2>
+    <p class="text-center text-slate-500 max-w-xl mx-auto mb-10">must‑have building blocks for a trusted, high‑liquidity marketplace</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- user module card (highlighted when user clicked) -->
+      <div id="userModuleCard" class="bg-white p-6 rounded-2xl border border-slate-200 module-hover transition-all duration-300">
+        <div class="h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-800 mb-4"><i class="fas fa-user text-xl"></i></div>
+        <h3 class="text-xl font-semibold flex items-center gap-1">👤 user module <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">instant</span></h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+          <li><i class="fas fa-check-circle text-indigo-500 w-5 mr-2"></i>OTP / email signup</li>
+          <li><i class="fas fa-check-circle text-indigo-500 w-5 mr-2"></i>category selection (family, criminal..)</li>
+          <li><i class="fas fa-check-circle text-indigo-500 w-5 mr-2"></i><span class="font-medium">“Consult now”</span> / schedule</li>
+          <li><i class="fas fa-check-circle text-indigo-500 w-5 mr-2"></i>secure chat + doc upload</li>
+          <li><i class="fas fa-check-circle text-indigo-500 w-5 mr-2"></i>audio/video (phase2) + wallet</li>
+          <li><i class="fas fa-check-circle text-indigo-500 w-5 mr-2"></i>history & rating</li>
+        </ul>
+        <p class="text-xs text-slate-400 mt-4"><i class="far fa-lightbulb mr-1"></i> make legal help simple & fast</p>
+      </div>
+      <!-- advocate module card (highlighted when advocate clicked) -->
+      <div id="advocateModuleCard" class="bg-white p-6 rounded-2xl border border-slate-200 module-hover transition-all duration-300">
+        <div class="h-10 w-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-800 mb-4"><i class="fas fa-gavel text-xl"></i></div>
+        <h3 class="text-xl font-semibold flex items-center gap-1">👨‍⚖️ advocate module <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">structured income</span></h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+          <li><i class="fas fa-check-circle text-amber-500 w-5 mr-2"></i>Bar Council ID upload + profile</li>
+          <li><i class="fas fa-check-circle text-amber-500 w-5 mr-2"></i>specialization / language / exp</li>
+          <li><i class="fas fa-check-circle text-amber-500 w-5 mr-2"></i>set rate per min/session</li>
+          <li><i class="fas fa-check-circle text-amber-500 w-5 mr-2"></i>availability toggle + earnings dashboard</li>
+          <li><i class="fas fa-check-circle text-amber-500 w-5 mr-2"></i>withdrawal & response tracking</li>
+          <li><i class="fas fa-check-circle text-amber-500 w-5 mr-2"></i>acceptance / completion scores</li>
+        </ul>
+        <p class="text-xs text-slate-400 mt-4"><i class="far fa-clock mr-1"></i> idle time → monetised</p>
+      </div>
+      <!-- admin panel card (unchanged) -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 module-hover">
+        <div class="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-800 mb-4"><i class="fas fa-shield-haltered text-xl"></i></div>
+        <h3 class="text-xl font-semibold flex items-center gap-1">🛠️ admin panel <span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">governance</span></h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+          <li><i class="fas fa-check-circle text-purple-500 w-5 mr-2"></i>lawyer verification (Bar Council)</li>
+          <li><i class="fas fa-check-circle text-purple-500 w-5 mr-2"></i>commission control + dispute mgmt</li>
+          <li><i class="fas fa-check-circle text-purple-500 w-5 mr-2"></i>session monitoring (shadow mode)</li>
+          <li><i class="fas fa-check-circle text-purple-500 w-5 mr-2"></i>fraud detection + complaints</li>
+          <li><i class="fas fa-check-circle text-purple-500 w-5 mr-2"></i>TDS / tax ledger automation</li>
+          <li><i class="fas fa-check-circle text-purple-500 w-5 mr-2"></i>analytics dashboard</li>
+        </ul>
+        <p class="text-xs text-slate-400 mt-4"><i class="fas fa-database mr-1"></i> compliance at scale</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- compliance section (same, name updated to LawMitra) -->
+  <section class="bg-indigo-950 text-white py-10 my-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+        <div class="max-w-xl">
+          <div class="flex items-center gap-2 text-indigo-200 text-sm font-mono mb-2">⚖️ BAR COUNCIL INDIA GUIDELINES</div>
+          <h2 class="text-2xl md:text-3xl font-bold">LawMitra ≠ law firm · zero solicitation</h2>
+          <p class="text-indigo-200 mt-3 text-sm">we facilitate discovery, not advertising. every advocate is independent.</p>
+        </div>
+        <div class="bg-indigo-900/60 p-5 rounded-2xl border border-indigo-700 text-sm w-full md:w-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><i class="fas fa-check-circle text-indigo-300 mr-2"></i>strong disclaimer on every session</div>
+            <div><i class="fas fa-check-circle text-indigo-300 mr-2"></i>no aggressive ranking / “best” lists</div>
+            <div><i class="fas fa-check-circle text-indigo-300 mr-2"></i>verified badge (non‑promotional)</div>
+            <div><i class="fas fa-check-circle text-indigo-300 mr-2"></i>encrypted chats & calls (IT act)</div>
+            <div><i class="fas fa-check-circle text-indigo-300 mr-2"></i>clear T&C + privacy policy</div>
+            <div><i class="fas fa-check-circle text-indigo-300 mr-2"></i>“top responder” not “best lawyer”</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- journey steps (unchanged) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <h2 class="text-2xl font-bold mb-6">from confusion to clarity — in minutes</h2>
+    <div class="grid md:grid-cols-4 gap-4 text-sm">
+      <div class="bg-white p-4 rounded-xl border border-slate-200 flex gap-3 items-start"><span class="bg-indigo-100 text-indigo-800 font-bold w-6 h-6 rounded-full flex items-center justify-center shrink-0">1</span><div><span class="font-semibold">intent capture</span><p class="text-slate-500 text-xs">quick questionnaire identifies real issue (landlord? notice?)</p></div></div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 flex gap-3 items-start"><span class="bg-indigo-100 text-indigo-800 font-bold w-6 h-6 rounded-full flex items-center justify-center shrink-0">2</span><div><span class="font-semibold">triage + match</span><p class="text-slate-500 text-xs">emergency? court notice? → junior / senior fit</p></div></div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 flex gap-3 items-start"><span class="bg-indigo-100 text-indigo-800 font-bold w-6 h-6 rounded-full flex items-center justify-center shrink-0">3</span><div><span class="font-semibold">30s free voice teaser</span><p class="text-slate-500 text-xs">advocate sends brief hello before paid timer</p></div></div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 flex gap-3 items-start"><span class="bg-indigo-100 text-indigo-800 font-bold w-6 h-6 rounded-full flex items-center justify-center shrink-0">4</span><div><span class="font-semibold">consult & rate</span><p class="text-slate-500 text-xs">chat / call + wallet settlement</p></div></div>
+    </div>
+  </section>
+
+  <!-- tabbed preview (now also with slight highlight via url) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="bg-white rounded-2xl border p-5">
+      <div class="flex border-b gap-6 text-slate-500">
+        <button id="tabUserBtn" class="tab-active pb-2 px-1 text-sm font-medium transition" onclick="switchTab('user')">👤 user preview</button>
+        <button id="tabAdvBtn" class="pb-2 px-1 text-sm font-medium text-slate-500 hover:text-indigo-600 transition" onclick="switchTab('adv')">👨‍⚖️ advocate preview</button>
+        <button id="tabAdminBtn" class="pb-2 px-1 text-sm font-medium text-slate-500 hover:text-indigo-600 transition" onclick="switchTab('admin')">🛠️ admin preview</button>
+      </div>
+      <!-- user tab content (default) -->
+      <div id="userPanel" class="py-4 grid sm:grid-cols-2 gap-4">
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-search text-indigo-400"></i> <span class="text-sm">"cheque bounce advice" · 8 advocates online</span></div>
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-wallet text-indigo-400"></i> <span class="text-sm">wallet balance ₹500 · consult now starting ₹49</span></div>
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-history text-indigo-400"></i> <span class="text-sm">last session with adv. Priya (property) ★4.9</span></div>
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-upload text-indigo-400"></i> <span class="text-sm">upload rent agreement · jpeg/pdf</span></div>
+      </div>
+      <!-- advocate panel (hidden) -->
+      <div id="advPanel" class="py-4 grid sm:grid-cols-2 gap-4 hidden">
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-id-card text-amber-500"></i> <span class="text-sm">Bar Council verification pending (uploaded)</span></div>
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-toggle-on text-amber-500"></i> <span class="text-sm">availability: online · rate ₹99/min</span></div>
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-chart-line text-amber-500"></i> <span class="text-sm">earnings this month: ₹12,400 · withdraw</span></div>
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-bolt text-amber-500"></i> <span class="text-sm">acceptance rate 94% · response 1.8min</span></div>
+      </div>
+      <!-- admin panel (hidden) -->
+      <div id="adminPanel" class="py-4 grid sm:grid-cols-2 gap-4 hidden">
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-check-double text-purple-500"></i> <span class="text-sm">12 pending verifications (Bar Council IDs)</span></div>
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-scale-balanced text-purple-500"></i> <span class="text-sm">dispute #221: refund flag · shadow session</span></div>
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-percent text-purple-500"></i> <span class="text-sm">commission 15% · TDS auto-ledger active</span></div>
+        <div class="bg-slate-50 p-4 rounded-xl flex gap-3 items-center"><i class="fas fa-chart-pie text-purple-500"></i> <span class="text-sm">consultations today: 342 · peak hours 6-9pm</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA + final footer with LawMitra -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-10 pb-10">
+    <div class="bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 p-6 md:p-8 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <h3 class="text-xl font-bold text-indigo-900">bridge the gap — launch LawMitra MVP</h3>
+        <p class="text-slate-600 text-sm">verified advocates · structured earnings · bite‑sized consultations</p>
+        <p class="text-xs text-slate-400 mt-2"><i class="fas fa-lock mr-1"></i> encrypted · Bar council compliant · TDS ready</p>
+      </div>
+      <button class="bg-indigo-800 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl whitespace-nowrap shadow-md font-medium flex items-center gap-2"><i class="fas fa-rocket"></i> Get early access</button>
+    </div>
+    <!-- footer disclaimer with LawMitra -->
+    <div class="border-t border-slate-200 mt-8 pt-5 text-xs text-slate-400 flex flex-wrap gap-5 justify-center">
+      <span><i class="far fa-check-circle mr-1"></i> LawMitra is a tech facilitator, not a law firm</span>
+      <span><i class="far fa-check-circle mr-1"></i> no lawyer ranking / solicitation</span>
+      <span><i class="far fa-check-circle mr-1"></i> verified badge based on Bar Council enrollment</span>
+    </div>
+  </section>
+
+  <!-- js: tab switching + new role reveal that highlights card and switches tab -->
+  <script>
+    // tab switching function (same, but exposed globally)
+    window.switchTab = function(role) {
+      const userPanel = document.getElementById('userPanel');
+      const advPanel = document.getElementById('advPanel');
+      const adminPanel = document.getElementById('adminPanel');
+      const tabUser = document.getElementById('tabUserBtn');
+      const tabAdv = document.getElementById('tabAdvBtn');
+      const tabAdmin = document.getElementById('tabAdminBtn');
+      
+      userPanel.classList.add('hidden');
+      advPanel.classList.add('hidden');
+      adminPanel.classList.add('hidden');
+      tabUser.className = 'pb-2 px-1 text-sm font-medium text-slate-500 hover:text-indigo-600 transition';
+      tabAdv.className = 'pb-2 px-1 text-sm font-medium text-slate-500 hover:text-indigo-600 transition';
+      tabAdmin.className = 'pb-2 px-1 text-sm font-medium text-slate-500 hover:text-indigo-600 transition';
+      
+      if (role === 'user') {
+        userPanel.classList.remove('hidden');
+        tabUser.className = 'tab-active pb-2 px-1 text-sm font-medium transition';
+      } else if (role === 'adv') {
+        advPanel.classList.remove('hidden');
+        tabAdv.className = 'tab-active pb-2 px-1 text-sm font-medium transition';
+      } else if (role === 'admin') {
+        adminPanel.classList.remove('hidden');
+        tabAdmin.className = 'tab-active pb-2 px-1 text-sm font-medium transition';
+      }
+    };
+
+    // new function: reveal module on button click, scroll, highlight, and switch preview tab
+    window.revealAndScroll = function(role) {
+      const moduleSection = document.getElementById('modules-section');
+      const userCard = document.getElementById('userModuleCard');
+      const advCard = document.getElementById('advocateModuleCard');
+      
+      // remove any previous extra glow (optional)
+      userCard.style.boxShadow = '';
+      advCard.style.boxShadow = '';
+      
+      if (role === 'user') {
+        // scroll to modules
+        moduleSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // add a temporary highlight to user card (indigo border + shadow)
+        userCard.style.transition = 'box-shadow 0.2s';
+        userCard.style.boxShadow = '0 0 0 3px #4f46e5, 0 10px 20px -5px rgba(79, 70, 229, 0.3)';
+        setTimeout(() => {
+          userCard.style.boxShadow = '0 20px 30px -15px rgba(0,70,150,0.2)'; // revert to module-hover equivalent
+        }, 1500);
+        // also switch the preview tab to user
+        switchTab('user');
+      } else if (role === 'advocate') {
+        moduleSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        advCard.style.transition = 'box-shadow 0.2s';
+        advCard.style.boxShadow = '0 0 0 3px #b45309, 0 10px 20px -5px rgba(180, 83, 9, 0.3)';
+        setTimeout(() => {
+          advCard.style.boxShadow = '0 20px 30px -15px rgba(0,70,150,0.2)';
+        }, 1500);
+        switchTab('adv');
+      }
+    };
+
+    // make sure preview tabs work even if called directly
+    window.onload = function() {
+      // set default user tab active
+      switchTab('user');
+    };
+  </script>
+  <footer class="text-center text-xs text-slate-400 pb-4">© LawMitra — compliant marketplace for instant legal clarity</footer>
+</body>
+</html>
